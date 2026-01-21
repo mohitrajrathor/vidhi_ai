@@ -1,0 +1,10 @@
+langchain
+langgraph
+langchain-ollama
+langchain-openai
+langchain-community
+python-dotenv
+fastapi[standard]
+pydantic
+SQLModel
+uvicorn
