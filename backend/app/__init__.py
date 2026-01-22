@@ -1,17 +1,36 @@
 # main app handler
 
 from fastapi import FastAPI
-from app.api import auth
+from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 
 
-# create app
+
+# init app
 app = FastAPI(
-    title="Knowledge RAG application"
+    title="VidhiAI: A legal help chatbot"
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# mount frontend files
+app.mount(
+    "/",
+    StaticFiles(directory="app/static/dist", html=True),
+    name="react"
+)
 
 # router registration
+from app.api import auth
+
 app.include_router(auth.router)
+
 
 
 # routes

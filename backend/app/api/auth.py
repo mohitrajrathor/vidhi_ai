@@ -2,17 +2,25 @@
 
 from fastapi import APIRouter
 
-
 # init
 router = APIRouter(prefix="/auth", tags=['Auth'])
 
 
 
-@router.get("/login")
+@router.post("/login")
 def login():
     """
     Login API
     """
     return {
-        "message" : "Auth API router is accessible."
+        "message" : "login API is accessible."
+    }
+
+@router.post("/logout")
+def logout():
+    """
+    Logout API
+    """
+    return {
+        "message" : "Logout API is accessible."
     }
