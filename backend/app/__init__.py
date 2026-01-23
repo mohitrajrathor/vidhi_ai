@@ -4,27 +4,25 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
-
-
-# init app
+# app inst
 app = FastAPI(
     title="VidhiAI: A legal help chatbot"
 )
 
+origins = [
+    "http://localhost:8000",
+    "http://localhost:5173",
+]
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# mount frontend files
-app.mount(
-    "/",
-    StaticFiles(directory="app/static/dist", html=True),
-    name="react"
-)
 
 # router registration
 from app.api import auth
@@ -38,6 +36,14 @@ app.include_router(auth.router)
 def health_check():
     return {"status": "ok"}
 
+
+
+# mount frontend files
+app.mount(
+    "/",
+    StaticFiles(directory="app/static/dist", html=True),
+    name="react"
+)
 
 # run app
 if __name__ == "__main__":
